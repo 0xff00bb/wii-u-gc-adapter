@@ -1,7 +1,7 @@
 wii-u-gc-adapter
 ================
 
-Tool for using the Wii U GameCube Adapter on Linux
+Tool for using the Wii U GameCube Adapter on Linux, this is an updated version that does extra libusb functions that may work better with some unofficial adapters. Some code is borrowed from dolphin emulator under the GPL v2
 
 Prerequisites
 -------------
