@@ -565,6 +565,19 @@ static void add_adapter(struct libusb_device *dev)
        }
    }
 
+   // Transfers control before claiming the interface, this helps with some unofficial adapters.
+   // Parameters for libusb_control_transfer taken from dolphin emulators implementation for the adapter.
+   if (libusb_control_transfer(a->handle, 0x21, 11, 0x0001, 0, NULL, 0, 1000) < LIBUSB_SUCCESS) {
+      fprintf(stderr, "Error transfering control for handle %p\n", a->handle);
+      return;
+   }
+
+   if (libusb_claim_interface(a->handle, 0) != LIBUSB_SUCCESS) {
+      fprintf(stderr, "Error claiming interface for handle %p\n", a->handle);
+      return;
+   }
+
+
    struct adapter *old_head = adapters.next;
    adapters.next = a;
    a->next = old_head;
